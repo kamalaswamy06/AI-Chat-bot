@@ -1,0 +1,40 @@
+# ---- Secrets: never commit (use the .env.example files as templates) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+
+# ---- Student / research data ----
+data/*
+!data/.gitignore
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+
+# ---- Personal documents kept out of the public repo ----
+*.docx
+*.pdf
+
+# ---- Dependencies and build output ----
+node_modules/
+.next/
+out/
+.venv/
+__pycache__/
+*.pyc
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.gradle/
+.idea/
+*.iml
+
+# ---- OS / editor clutter ----
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,3 @@
+# Student data stays on this computer: never commit anything in this folder.
+*
+!.gitignore

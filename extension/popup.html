@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PeerPulse Screen Time</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="" width="32" height="32" />
+    <div>
+      <h1>PeerPulse</h1>
+      <p id="subtitle">Screen time on this laptop</p>
+    </div>
+  </header>
+
+  <!-- Not linked yet -->
+  <section id="link" hidden>
+    <p class="lead">Link this laptop to your PeerPulse account to measure your screen time automatically.</p>
+    <ol class="steps">
+      <li>Open <b>PeerPulse → Settings → Connect a Device</b></li>
+      <li>Type the 6-letter code here</li>
+    </ol>
+    <form id="link-form">
+      <input id="code" maxlength="8" autocomplete="off" spellcheck="false" placeholder="ABC123" aria-label="Pairing code" />
+      <details>
+        <summary>Server</summary>
+        <input id="server" spellcheck="false" aria-label="PeerPulse server address" />
+      </details>
+      <p id="link-error" class="error" role="alert"></p>
+      <button id="link-btn" type="submit" class="primary">Link This Laptop</button>
+    </form>
+    <div class="privacy">
+      <b>What’s shared:</b> minutes per day in social media, video, games, study and other.<br />
+      <b>Never shared:</b> the websites you visit, page content or anything you type.
+    </div>
+  </section>
+
+  <!-- Linked -->
+  <section id="linked" hidden>
+    <div class="group">
+      <div class="row total"><span>Today</span><span id="total">0m</span></div>
+      <div class="row"><span>Social media</span><span id="social">0m</span></div>
+      <div class="row"><span>Video &amp; streaming</span><span id="video">0m</span></div>
+      <div class="row"><span>Games</span><span id="games">0m</span></div>
+      <div class="row"><span>Study</span><span id="study">0m</span></div>
+      <div class="row"><span>Other</span><span id="other">0m</span></div>
+    </div>
+    <p id="sync-status" class="footnote"></p>
+
+    <div class="group">
+      <label class="row">
+        <span>Pause measuring</span>
+        <input id="pause" type="checkbox" class="switch" />
+      </label>
+      <button id="sync" type="button" class="row link">Sync Now</button>
+    </div>
+    <p class="footnote">Only minutes per category leave this laptop, never the websites you visit.</p>
+
+    <div class="group">
+      <button id="unlink" type="button" class="row danger">Disconnect This Laptop</button>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

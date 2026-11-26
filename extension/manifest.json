@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "PeerPulse Screen Time",
+  "short_name": "PeerPulse",
+  "version": "1.0.0",
+  "description": "Measures time in social media, video, games and study on this laptop for the PeerPulse research study. Only daily minutes per category are shared: never the websites you visit.",
+  "icons": { "16": "icon.png", "48": "icon.png", "128": "icon.png" },
+  "action": { "default_popup": "popup.html", "default_title": "PeerPulse Screen Time", "default_icon": "icon.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["tabs", "idle", "alarms", "storage"],
+  "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"]
+}

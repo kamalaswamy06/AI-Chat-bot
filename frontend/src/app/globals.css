@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* iOS white theme - light only. Values and rules: see /design.md. */
+:root {
+  /* Backgrounds */
+  --bg: #f2f2f7; /* systemGroupedBackground */
+  --card: #ffffff; /* secondarySystemGroupedBackground */
+  --fill: rgba(118, 118, 128, 0.12); /* tertiarySystemFill */
+  --fill-strong: rgba(120, 120, 128, 0.2); /* systemFill */
+  --bubble: #e9e9eb; /* received chat bubble */
+  /* Text */
+  --label: #000000;
+  --label-2: #6e6e73; /* darker than iOS secondaryLabel to pass WCAG AA */
+  --label-3: #8e8e93;
+  /* Lines */
+  --separator: rgba(60, 60, 67, 0.29);
+  --separator-opaque: #c6c6c8;
+  /* Accent: blue is the ONLY colour, and only for buttons and controls. */
+  --blue: #007aff;
+  /* Red is reserved for error messages and the withdraw/delete action. */
+  --red: #ff3b30;
+  /* Second data series in charts (first is --label). */
+  --chart-2: #c7c7cc;
+  /* Materials and elevation */
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  color-scheme: light;
+}
+
+/* Increased contrast: stronger secondary text and separators. */
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: var(--label);
+    --label-3: #6e6e73;
+    --separator: rgba(60, 60, 67, 0.6);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-bubble: var(--bubble);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-separator: var(--separator);
+  --color-separator-opaque: var(--separator-opaque);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-chart-2: var(--chart-2);
+  /* The real iOS font (SF) on Apple devices; Inter everywhere else. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--label);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Typography: tracking tightens and leading closes as type grows. */
+.display {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  font-weight: 700;
+}
+.title {
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  font-weight: 700;
+}
+.headline {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+/* Glass: one translucent layer over content. Never stack glass on glass. */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hairline {
+  box-shadow: inset 0 -0.5px 0 var(--separator);
+}
+.hairline-top {
+  box-shadow: inset 0 0.5px 0 var(--separator);
+}
+
+/* Inset grouped list rows: separators start where the text starts (after the icon). */
+.ios-row:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--inset, 16px);
+  height: 0.5px;
+  background: var(--separator);
+}
+
+/* App chrome behaves like native UI, not a web page. */
+button,
+a {
+  -webkit-touch-callout: none;
+}
+
+/* Range input styled like an iOS slider. */
+input[type="range"].ios {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  touch-action: pan-y;
+}
+input[type="range"].ios::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--blue) var(--pct), var(--fill-strong) var(--pct));
+}
+input[type="range"].ios::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--blue) var(--pct), var(--fill-strong) var(--pct));
+}
+input[type="range"].ios::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12);
+}
+input[type="range"].ios::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent);
+  outline-offset: 2px;
+}
+
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.typing-dot {
+  animation: typing 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; opacity: 0.6; }
+}

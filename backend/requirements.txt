@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+anthropic
+pyjwt
+bcrypt
+pydantic[email]
+python-dotenv
+firebase-admin
+tzdata
+groq
